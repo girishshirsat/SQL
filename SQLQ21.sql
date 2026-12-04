@@ -7,17 +7,42 @@ CREATE TABLE employees(
 
 INSERT INTO employees(Employee, Department, Salary)
 VALUES
-("Amit", "IT", 50000),
+("Amit", "IT", 70000),
 ("Rahul", "IT", 60000),
-("Priya", "HR", 40000),
-("Sneha", "HR",	50000),
-("Karan", "IT",	70000),
+("Priya", "IT", 50000),
+("Sneha", "HR",	80000),
+("Karan", "IT",	60000),
 ("Neha", "HR",	60000);
 
 
--- Write a query to assign a unique row number to employees within each department, ordered by salary from highest to lowest.
-
-
-SELECT Employee, Department, Salary,
-ROW_NUMBER()OVER(PARTITION BY Department ORDER BY Salary DESC) as department_rank
+-- Q1 Write a query to assign a unique row number to employees within each department, ordered by salary from highest to lowest.
+SELECT 
+    Employee, 
+    Department, 
+    Salary,
+    ROW_NUMBER()OVER(PARTITION BY Department ORDER BY Salary DESC) as department_rank
 FROM employees;
+
+
+
+-- Q2 Write a query to rank employees by salary within each department, from highest to lowest.
+SELECT 
+    Employee, 
+    Department, 
+    Salary,
+    RANK() OVER(
+        PARTITION BY Department 
+        ORDER BY Salary Desc) As salary_rank
+FROM employees;
+
+
+
+
+-- Q3 Using the same employees table, write a query to find the ranking of employees based on salary within each department.
+SELECT 
+    Employee,
+    Department,
+    Salary,
+    DENSE_RANK() OVER(PARTITION BY Department
+                      ORDER BY Salary) as sal_rank
+    FROM employees;
