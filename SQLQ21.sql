@@ -44,5 +44,5 @@ SELECT
     Department,
     Salary,
     DENSE_RANK() OVER(PARTITION BY Department
-                      ORDER BY Salary) as sal_rank
+                      ORDER BY Salary DESC) as sal_rank
     FROM employees;
