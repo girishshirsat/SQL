@@ -13,16 +13,22 @@ INSERT INTO q3_sales VALUES
 
 SELECT * FROM q3_sales;
 
-WITH total AS(
+WITH monthly_revenue AS (
     SELECT
-        order_date,
-        SUM(amount) AS revenue
+        DATE_FORMAT(order_date, '%Y-%m') AS sales_month,SUM(amount) AS revenue
     FROM q3_sales
-    GROUP BY order_date
+    GROUP BY DATE_FORMAT(order_date, '%Y-%m')
+),
+previous_revenue AS (
+    SELECT
+        sales_month,
+        revenue,
+        LAG(revenue) OVER (ORDER BY sales_month) AS prev_month_revenue
+    FROM monthly_revenue
 )
-SELECT 
-    order_date,
+SELECT
+    sales_month,
     revenue,
-    LAG(revenue,1) OVER(ORDER BY order_date) AS prev_month,
-    ROUND((((revenue-(LAG(revenue,1) OVER(ORDER BY order_date)))/NULLIF((LAG(revenue,1) OVER(ORDER BY order_date)),0))*100),2) AS prsnt_growth
-FROM total;
+    prev_month_revenue,
+    ROUND((revenue - prev_month_revenue)/ NULLIF(prev_month_revenue, 0) * 100,2) AS growth_percentage
+FROM previous_revenue;
