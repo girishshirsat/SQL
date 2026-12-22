@@ -12,7 +12,6 @@ INSERT INTO q4_orders VALUES
 
 SELECT * FROM q4_orders;
 
-
 SELECT customer_id
 FROM q4_orders
 WHERE order_date >= '2026-01-01' AND order_date < '2026-03-01'
